@@ -1,0 +1,220 @@
+/* Базові стилі (Темна тема за замовчуванням) */
+body {
+    background: #161616;
+    color: #ffffff; 
+    transition: background 0.3s, color 0.3s; 
+}
+
+h1 {
+    font-size: 50px;
+    color:#ffffff;
+    text-align: center;
+    margin: 0%;
+}
+
+h2 {
+    font-size: 30px;
+    color:#ffffff;
+    text-align: center;
+    margin: 0%;
+}
+
+/* Сітка для головної сторінки index.html */
+.hero-grid {
+    margin: 20px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 300px);
+    grid-template-rows: repeat(3, auto);
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-card {
+    text-align: center;
+}
+
+.top { grid-column:2; grid-row: 1; }
+.left { grid-column: 1; grid-row: 2; }
+.right { grid-column: 3; grid-row: 2; }
+.bottom { grid-column: 2; grid-row: 3; }
+
+.name-hero {
+    font-size: 20px;
+    color:#ffffff;
+    text-align: center;
+    margin: 0%;
+}
+
+#footer {
+    margin-top: 40px;
+    font-size: 14px;
+    color: #ffffff;
+    text-align: center;
+}
+
+.img-hero {
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.img-hero:hover {
+    transform: scale(1.1);
+}
+
+a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: rgb(220, 69, 69);
+}
+
+/* Контейнери */
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* ========================================================
+   ОНОВЛЕНІ СТИЛІ ФОТО (В ОДИН РЯД І ОДНАКОВОГО РОЗМІРУ)
+   ======================================================== */
+.flex {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.img-box {
+    flex: 1;            /* Коробки ділять місце порівну */
+    height: 250px;      /* ФІКСОВАНА ВИСОТА ДЛЯ ВСІХ ФОТО */
+}
+
+.img-box img {
+    width: 100%;        /* Фото розтягується на всю ширину коробки */
+    height: 100%;       /* Фото розтягується на всю висоту коробки */
+    border-radius: 10px;
+    object-fit: cover;  /* НОВЕ: Фото акуратно обрізається, а не стискається */
+}
+
+/* Шапка сторінок героїв */
+header {
+    background-color: rgb(220, 69, 69); 
+    margin-bottom: 30px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 40px;
+}
+
+/* Флекс для кнопуки Назад та Заголовка */
+.header-flex {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* СТИЛІ ДЛЯ КНОПКИ "НАЗАД" */
+.back-btn {
+    position: absolute;
+    left: 20px;
+    background-color: #161616;
+    color: #ffffff;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background-color: #ffffff;
+    color: #161616;
+}
+
+/* СТИЛІ ДЛЯ ФІКСОВАНОЇ КНОПКИ ТЕМИ ЗЛІВА */
+.theme-btn {
+    position: fixed;         
+    top: 20px;               
+    left: 20px;              
+    z-index: 1000;           
+    
+    padding: 10px 15px;
+    font-size: 14px;
+    font-weight: bold;
+    background-color: #ffffff;
+    color: #161616;
+    border: 2px solid rgb(220, 69, 69); 
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+    transition: 0.3s;
+}
+
+.theme-btn:hover {
+    background-color: rgb(220, 69, 69);
+    color: white;
+    transform: scale(1.05);
+}
+
+/* ========================================================
+   НОВІ СТИЛІ: ВІДЖЕТ ДАТИ ТА ЧАСУ СПРАВА
+   ======================================================== */
+.datetime-display {
+    position: fixed;
+    top: 20px;
+    right: 20px;             /* Притискаємо до правого краю */
+    z-index: 1000;
+    
+    padding: 10px 15px;
+    font-size: 14px;
+    font-weight: bold;
+    font-family: monospace;   /* Моноширинний шрифт, щоб цифри не смикалися при зміні часу */
+    background-color: rgba(220, 69, 69, 0.2); /* Напівпрозорий червоний фон Marvel */
+    color: #ffffff;
+    border: 2px solid rgb(220, 69, 69);
+    border-radius: 5px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px); /* Ефект розмиття фону за годинником */
+}
+
+/* СТИЛІ ДЛЯ СВІТЛОЇ ТЕМИ */
+body.light-theme {
+    background: #f0f0f0;  
+    color: #161616;       
+}
+
+body.light-theme h1, 
+body.light-theme h2, 
+body.light-theme .name-hero, 
+body.light-theme #footer,
+body.light-theme a {
+    color: #161616;
+}
+
+body.light-theme .back-btn {
+    background-color: #ffffff;
+    color: #161616;
+    border: 1px solid #161616;
+}
+
+body.light-theme .back-btn:hover {
+    background-color: #161616;
+    color: #ffffff;
+}
+
+body.light-theme .theme-btn {
+    background-color: #161616;
+    color: #ffffff;
+    border: 2px solid #161616;
+}
+
+/* Зміна кольору тексту годинника у світлій темі для кращої читаємості */
+body.light-theme .datetime-display {
+    color: #161616;
+    background-color: rgba(220, 69, 69, 0.1);
+}
